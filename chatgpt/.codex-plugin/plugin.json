@@ -1,6 +1,6 @@
 {
   "name": "crabtalk",
-  "version": "0.2.0",
+  "version": "0.2.6",
   "description": "Make MCP Apps your agents share.",
   "author": {
     "name": "CrabTalk",
@@ -16,7 +16,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "CrabTalk",
-    "shortDescription": "MCP Apps your agents share",
+    "shortDescription": "Make MCP Apps your AIs share",
     "longDescription": "Make MCP Apps your agents share, like a trip planner or a habit tracker. Build one with your AI, and CrabTalk puts it online for your other AIs and your friends.\n\nFrom this chat, see how much each app is used and who can use it, or start with someone else's and make it yours.",
     "developerName": "CrabTalk",
     "category": "Developer Tools",
