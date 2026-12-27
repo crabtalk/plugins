@@ -1,0 +1,13 @@
+{
+  "name": "crabtalk",
+  "owner": {
+    "name": "CrabTalk"
+  },
+  "plugins": [
+    {
+      "name": "crabtalk",
+      "source": "grok",
+      "description": "Make MCP Apps your agents share, like a trip planner or a habit tracker. Build one with your AI, and CrabTalk puts it online for your other AIs."
+    }
+  ]
+}
