@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "crabtalk": {
+      "url": "https://mcp.crabtalk.ai/manage",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.crabtalk.ai/auth/authorize",
+            "tokenUrl": "https://mcp.crabtalk.ai/auth/token",
+            "registrationUrl": "https://mcp.crabtalk.ai/auth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://mcp.crabtalk.ai/manage"
+          }
+        }
+      }
+    }
+  }
+}

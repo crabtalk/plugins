@@ -1,117 +1,53 @@
-# Crabtalk Hub
+# CrabTalk
 
-A community registry for AI agent resources — MCP servers, skills, agents, and commands.
+Make MCP Apps your agents share, like a trip planner or a habit tracker. Build one with your AI, and [CrabTalk](https://crabtalk.ai) puts it online for your other AIs and your friends.
 
-Resources are indexed as `scope/config.toml` files in this repository. Anyone can add resources by opening a PR.
+With this plugin, your AI can:
 
-## Index Format
+- **Make an app:** write it, test it and put it online, once you approve.
+- **Use your apps:** the same app and the same data in every AI you connect.
+- **Show how they're doing:** calls each day, who can use each app, and what's left of your plan.
+- **Start from someone else's:** copy a public app and make it yours.
 
-Each resource lives at `<scope>/<config>.toml`:
+## Install
 
-```
-microsoft/playwright.toml
-notion/notion.toml
-my-org/my-tool.toml
-```
+- **Antigravity:** `agy plugin install https://github.com/crabtalk/plugins`
+- **Grok Build:** `grok plugin install crabtalk/plugins`
+- **Any other AI:** add `https://mcp.crabtalk.ai` as a custom MCP server.
 
-`scope` is typically the author, organization, or tool namespace. One `.toml` file can declare multiple related resources under the same scope.
+The first time it connects, a CrabTalk page opens. Sign in and approve the connection. It starts with permission to read your apps, deploys, calls, usage and keys. Permission to change them is off until you turn it on.
 
-### Manifest Structure
+## Try it
 
-Every manifest starts with a `[package]` section, followed by one or more resource sections.
+- Show me my MCP Apps on CrabTalk.
+- Which AIs can act for my CrabTalk account?
+- Find an MCP App I can make my own.
 
-```toml
-[package]
-name = "my-package"
-description = "Short description for hub display"
-logo = "https://example.com/logo.png"
-repository = "https://github.com/my-org/my-package"
-keywords = ["tag1", "tag2"]
-```
+## What it connects to
 
-| Field | Required | Description |
-|---|---|---|
-| `name` | yes | Package name |
-| `description` | no | Short description for hub display |
-| `logo` | no | Logo URL for hub display |
-| `repository` | no | Source repository URL (required for skills) |
-| `keywords` | no | Searchable tags for hub discovery |
+The plugin holds one MCP server, `https://mcp.crabtalk.ai`, and six skills: one for using apps, and five for making them with the [`crab`](https://github.com/crabtalk/crabtalk) command. It has no hooks or scripts, and stores no credentials. You sign in with OAuth, and can remove the connection at any time at [crabtalk.ai/settings/access](https://crabtalk.ai/settings/access).
 
-### Resource Sections
+It works with a free CrabTalk account. Some apps other people share charge for each call, paid from a CrabTalk balance and limited by the budget you approve.
 
-#### `[mcps.*]` — MCP Servers
+[Docs](https://crabtalk.ai/docs) · [Privacy](https://crabtalk.ai/privacy) · [Terms](https://crabtalk.ai/terms) · [Support](https://github.com/crabtalk/crabtalk/issues)
 
-Registers an MCP server. Merged into the user's `crab.toml` on install.
+## In this repository
 
-```toml
-[mcps.notion]
-command = "npx"
-args = ["-y", "@notionhq/notion-mcp-server"]
-env = { NOTION_TOKEN = "" }
+| Path | For |
+| --- | --- |
+| `.cursor-plugin/` | The listing for Grok, Grok Bot and Cursor |
+| `.antigravity-plugin/` | The listing for Antigravity |
+| `assets/`, `mcp_config.json` | The logo and server address those two share |
+| `skills/` | Built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills). Change a skill there |
+| `chatgpt/` | ChatGPT's listing and server. It connects to `https://mcp.crabtalk.ai/manage`, which shows and manages apps and can't run them |
+
+```sh
+./build v0.2.6
 ```
 
-| Field | Required | Default | Description |
-|---|---|---|---|
-| `command` | yes* | — | Executable to spawn (stdio transport) |
-| `args` | no | `[]` | Command-line arguments |
-| `env` | no | `{}` | Environment variables |
-| `name` | no | map key | Display name |
-| `auto_restart` | no | `true` | Auto-restart on failure |
-| `url` | no | — | HTTP URL for streamable HTTP transport (replaces stdio) |
-| `auth` | no | `false` | Whether this server requires OAuth authentication |
+This takes the skills from that release of crabtalk/crabtalk, sets the plugin's version to match, checks the result with `agy` and `grok` where they are installed, and packs `chatgpt.zip`. Each release there runs it here and opens a pull request.
 
-*Either `command` or `url` should be set.
-
-Skills are discovered automatically from the cloned repository by scanning for `SKILL.md` files — no manifest section needed.
-
-#### `[agents.*]` — Agents
-
-System prompt bundles that can declare skill dependencies. Prompt files are copied to `~/.crabtalk/agents/<key>.md` on install.
-
-```toml
-[agents.my-agent]
-description = "An agent with a bundled prompt."
-prompt = "prompts/my-agent.md"
-skills = ["playwright-cli"]
-```
-
-| Field | Required | Description |
-|---|---|---|
-| `description` | yes | Agent description |
-| `prompt` | yes | Path to prompt `.md` file (relative to scope dir) |
-| `skills` | no | Skill keys from the same manifest to auto-install |
-
-#### `[commands.*]` — Commands
-
-Rust crate commands. Auto-installed via `cargo install` during `hub install`.
-
-```toml
-[commands.search]
-description = "Meta-search aggregator (DuckDuckGo, Wikipedia)"
-crate = "crabtalk-search"
-```
-
-| Field | Required | Description |
-|---|---|---|
-| `description` | yes | Human-readable description |
-| `crate` | yes | Crate name on crates.io (installed via `cargo install`) |
-
-Installed commands are managed via `crabtalk <command> start|stop|run|logs`.
-
-## Examples
-
-- [microsoft/playwright.toml](microsoft/playwright.toml) — MCP server and CLI skill for browser automation.
-- [notion/notion.toml](notion/notion.toml) — Notion MCP server for pages, databases, and blocks.
-- [vercel/agent-browser.toml](vercel/agent-browser.toml) — Browser automation CLI for AI agents.
-- [crabtalk/search.toml](crabtalk/search.toml) — Meta-search aggregator command.
-- [crabtalk/telegram.toml](crabtalk/telegram.toml) — Telegram bot gateway command.
-- [crabtalk/wechat.toml](crabtalk/wechat.toml) — WeChat bot gateway command.
-
-## Add a Resource
-
-1. Fork this repo
-2. Create `<scope>/<config>.toml` following the format above
-3. Open a PR — the PR template will guide you through the checklist
+ChatGPT's version is its own. Raise it when its listing changes, which needs a new archive and another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
 
 ## License
 
