@@ -1,9 +1,12 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "crabtalk",
-  "version": "0.1.0",
+  "displayName": "CrabTalk",
+  "version": "0.2.6",
   "description": "Make MCP Apps your agents share, like a trip planner or a habit tracker. Build one with your AI, and CrabTalk puts it online for your other AIs.",
   "author": {
-    "name": "CrabTalk"
+    "name": "CrabTalk",
+    "url": "https://crabtalk.ai"
   },
   "homepage": "https://crabtalk.ai",
   "repository": "https://github.com/crabtalk/plugins",
@@ -14,5 +17,9 @@
     "crabtalk apps"
   ],
   "logo": "assets/logo.png",
-  "mcpServers": "./.mcp.json"
+  "suggestedPrompts": [
+    "Show me my MCP Apps on CrabTalk.",
+    "Which AIs can act for my CrabTalk account?",
+    "Find an MCP App I can make my own."
+  ]
 }

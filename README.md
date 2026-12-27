@@ -1,32 +1,53 @@
-# CrabTalk plugins
+# CrabTalk
 
-The plugins that add [CrabTalk](https://crabtalk.ai) to AI apps, one folder for each directory they are submitted to.
+Make MCP Apps your agents share, like a trip planner or a habit tracker. Build one with your AI, and [CrabTalk](https://crabtalk.ai) puts it online for your other AIs and your friends.
 
-| Folder | For | Connects to |
-| --- | --- | --- |
-| [`chatgpt`](chatgpt) | ChatGPT | `https://mcp.crabtalk.ai/manage` |
-| [`grok`](grok) | Grok, Grok Bot and Cursor | `https://mcp.crabtalk.ai` |
-| [`antigravity`](antigravity) | Google Antigravity | `https://mcp.crabtalk.ai` |
+With this plugin, your AI can:
 
-Claude's directory takes the address `https://mcp.crabtalk.ai` itself, so it has no folder.
+- **Make an app:** write it, test it and put it online, once you approve.
+- **Use your apps:** the same app and the same data in every AI you connect.
+- **Show how they're doing:** calls each day, who can use each app, and what's left of your plan.
+- **Start from someone else's:** copy a public app and make it yours.
 
-`https://mcp.crabtalk.ai` can use a person's apps. `/manage` shows and manages them, and can't run them.
+## Install
 
-## Changing a plugin
+- **Antigravity:** `agy plugin install https://github.com/crabtalk/plugins`
+- **Grok Build:** `grok plugin install crabtalk/plugins`
+- **Any other AI:** add `https://mcp.crabtalk.ai` as a custom MCP server.
 
-- The skill in `grok` and the one in `antigravity` are the same file. Change both.
-- Check a folder before submitting it: `agy plugin validate --strict antigravity`, `grok plugin validate grok`.
-- The skills for building apps are in [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills).
+The first time it connects, a CrabTalk page opens. Sign in and approve the connection. It starts with permission to read your apps, deploys, calls, usage and keys. Permission to change them is off until you turn it on.
 
-## ChatGPT's archive
+## Try it
+
+- Show me my MCP Apps on CrabTalk.
+- Which AIs can act for my CrabTalk account?
+- Find an MCP App I can make my own.
+
+## What it connects to
+
+The plugin holds one MCP server, `https://mcp.crabtalk.ai`, and six skills: one for using apps, and five for making them with the [`crab`](https://github.com/crabtalk/crabtalk) command. It has no hooks or scripts, and stores no credentials. You sign in with OAuth, and can remove the connection at any time at [crabtalk.ai/settings/access](https://crabtalk.ai/settings/access).
+
+It works with a free CrabTalk account. Some apps other people share charge for each call, paid from a CrabTalk balance and limited by the budget you approve.
+
+[Docs](https://crabtalk.ai/docs) · [Privacy](https://crabtalk.ai/privacy) · [Terms](https://crabtalk.ai/terms) · [Support](https://github.com/crabtalk/crabtalk/issues)
+
+## In this repository
+
+| Path | For |
+| --- | --- |
+| `.cursor-plugin/` | The listing for Grok, Grok Bot and Cursor |
+| `.antigravity-plugin/` | The listing for Antigravity |
+| `assets/`, `mcp_config.json` | The logo and server address those two share |
+| `skills/` | Built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills). Change a skill there |
+| `chatgpt/` | ChatGPT's listing and server. It connects to `https://mcp.crabtalk.ai/manage`, which shows and manages apps and can't run them |
 
 ```sh
-cd chatgpt && zip -r ../crabtalk.zip .codex-plugin .mcp.json assets skills -x "*.DS_Store"
+./build v0.2.6
 ```
 
-- The tools the listing names have to match the server's. Don't rename or remove one while a version is in review.
-- A change to the listing or the skill needs a new version number, a new archive and another review.
-- The reviewer's sign-in goes in the portal's form, never in the archive.
+This takes the skills from that release of crabtalk/crabtalk, sets the plugin's version to match, checks the result with `agy` and `grok` where they are installed, and packs `chatgpt.zip`. Each release there runs it here and opens a pull request.
+
+ChatGPT's version is its own. Raise it when its listing changes, which needs a new archive and another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
 
 ## License
 

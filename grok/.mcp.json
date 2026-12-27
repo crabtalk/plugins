@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "crabtalk": {
-      "type": "http",
-      "url": "https://mcp.crabtalk.ai"
-    }
-  }
-}
