@@ -1,0 +1,50 @@
+name: Update
+
+run-name: Update to ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: A crabtalk/crabtalk tag, such as v0.2.6
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - run: git switch dev || git switch -c dev
+
+      - run: ./build "$VERSION"
+
+      - name: commit to dev and open a pull request
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed in $VERSION"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update the skills to crab $VERSION"
+          git push origin dev
+          if [ -z "$(gh pr list --head dev --base main --json number --jq '.[].number')" ]; then
+            gh pr create --head dev --base main \
+              --title "chore: update the skills from crabtalk/crabtalk" \
+              --body "- Skills and version from Crab $VERSION."
+          fi
