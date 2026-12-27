@@ -13,7 +13,6 @@
     "mcp apps",
     "mcp"
   ],
-  "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "CrabTalk",
