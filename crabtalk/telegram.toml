@@ -1,9 +1,0 @@
-[package]
-name = "telegram"
-description = "Telegram bot gateway for agents"
-repository = "https://github.com/crabtalk/crabtalk"
-keywords = ["telegram", "bot", "gateway", "chat"]
-
-[commands.telegram]
-description = "Telegram bot gateway for agents"
-crate = "crabtalk-telegram"

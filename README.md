@@ -1,117 +1,32 @@
-# Crabtalk Hub
+# CrabTalk plugins
 
-A community registry for AI agent resources — MCP servers, skills, agents, and commands.
+The plugins that add [CrabTalk](https://crabtalk.ai) to AI apps, one folder for each directory they are submitted to.
 
-Resources are indexed as `scope/config.toml` files in this repository. Anyone can add resources by opening a PR.
+| Folder | For | Connects to |
+| --- | --- | --- |
+| [`chatgpt`](chatgpt) | ChatGPT | `https://mcp.crabtalk.ai/manage` |
+| [`grok`](grok) | Grok, Grok Bot and Cursor | `https://mcp.crabtalk.ai` |
+| [`antigravity`](antigravity) | Google Antigravity | `https://mcp.crabtalk.ai` |
 
-## Index Format
+Claude's directory takes the address `https://mcp.crabtalk.ai` itself, so it has no folder.
 
-Each resource lives at `<scope>/<config>.toml`:
+`https://mcp.crabtalk.ai` can use a person's apps. `/manage` shows and manages them, and can't run them.
 
-```
-microsoft/playwright.toml
-notion/notion.toml
-my-org/my-tool.toml
-```
+## Changing a plugin
 
-`scope` is typically the author, organization, or tool namespace. One `.toml` file can declare multiple related resources under the same scope.
+- The skill in `grok` and the one in `antigravity` are the same file. Change both.
+- Check a folder before submitting it: `agy plugin validate --strict antigravity`, `grok plugin validate grok`.
+- The skills for building apps are in [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills).
 
-### Manifest Structure
+## ChatGPT's archive
 
-Every manifest starts with a `[package]` section, followed by one or more resource sections.
-
-```toml
-[package]
-name = "my-package"
-description = "Short description for hub display"
-logo = "https://example.com/logo.png"
-repository = "https://github.com/my-org/my-package"
-keywords = ["tag1", "tag2"]
+```sh
+cd chatgpt && zip -r ../crabtalk.zip .codex-plugin .mcp.json assets skills -x "*.DS_Store"
 ```
 
-| Field | Required | Description |
-|---|---|---|
-| `name` | yes | Package name |
-| `description` | no | Short description for hub display |
-| `logo` | no | Logo URL for hub display |
-| `repository` | no | Source repository URL (required for skills) |
-| `keywords` | no | Searchable tags for hub discovery |
-
-### Resource Sections
-
-#### `[mcps.*]` — MCP Servers
-
-Registers an MCP server. Merged into the user's `crab.toml` on install.
-
-```toml
-[mcps.notion]
-command = "npx"
-args = ["-y", "@notionhq/notion-mcp-server"]
-env = { NOTION_TOKEN = "" }
-```
-
-| Field | Required | Default | Description |
-|---|---|---|---|
-| `command` | yes* | — | Executable to spawn (stdio transport) |
-| `args` | no | `[]` | Command-line arguments |
-| `env` | no | `{}` | Environment variables |
-| `name` | no | map key | Display name |
-| `auto_restart` | no | `true` | Auto-restart on failure |
-| `url` | no | — | HTTP URL for streamable HTTP transport (replaces stdio) |
-| `auth` | no | `false` | Whether this server requires OAuth authentication |
-
-*Either `command` or `url` should be set.
-
-Skills are discovered automatically from the cloned repository by scanning for `SKILL.md` files — no manifest section needed.
-
-#### `[agents.*]` — Agents
-
-System prompt bundles that can declare skill dependencies. Prompt files are copied to `~/.crabtalk/agents/<key>.md` on install.
-
-```toml
-[agents.my-agent]
-description = "An agent with a bundled prompt."
-prompt = "prompts/my-agent.md"
-skills = ["playwright-cli"]
-```
-
-| Field | Required | Description |
-|---|---|---|
-| `description` | yes | Agent description |
-| `prompt` | yes | Path to prompt `.md` file (relative to scope dir) |
-| `skills` | no | Skill keys from the same manifest to auto-install |
-
-#### `[commands.*]` — Commands
-
-Rust crate commands. Auto-installed via `cargo install` during `hub install`.
-
-```toml
-[commands.search]
-description = "Meta-search aggregator (DuckDuckGo, Wikipedia)"
-crate = "crabtalk-search"
-```
-
-| Field | Required | Description |
-|---|---|---|
-| `description` | yes | Human-readable description |
-| `crate` | yes | Crate name on crates.io (installed via `cargo install`) |
-
-Installed commands are managed via `crabtalk <command> start|stop|run|logs`.
-
-## Examples
-
-- [microsoft/playwright.toml](microsoft/playwright.toml) — MCP server and CLI skill for browser automation.
-- [notion/notion.toml](notion/notion.toml) — Notion MCP server for pages, databases, and blocks.
-- [vercel/agent-browser.toml](vercel/agent-browser.toml) — Browser automation CLI for AI agents.
-- [crabtalk/search.toml](crabtalk/search.toml) — Meta-search aggregator command.
-- [crabtalk/telegram.toml](crabtalk/telegram.toml) — Telegram bot gateway command.
-- [crabtalk/wechat.toml](crabtalk/wechat.toml) — WeChat bot gateway command.
-
-## Add a Resource
-
-1. Fork this repo
-2. Create `<scope>/<config>.toml` following the format above
-3. Open a PR — the PR template will guide you through the checklist
+- The tools the listing names have to match the server's. Don't rename or remove one while a version is in review.
+- A change to the listing or the skill needs a new version number, a new archive and another review.
+- The reviewer's sign-in goes in the portal's form, never in the archive.
 
 ## License
 
