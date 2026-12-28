@@ -42,11 +42,14 @@ It works with a free CrabTalk account. Some apps other people share charge for e
 | `skills/` | Built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills). Change a skill there |
 | `chatgpt/` | ChatGPT's listing and server. It connects to `https://mcp.crabtalk.ai/manage`, which uses and manages the person's own and their teams' apps, and nobody else's |
 
+Each release of crabtalk/crabtalk updates `skills/` and every listing's version here, and opens a pull request. To do it by hand, check out the release there and run these from its folder, with this repository beside it:
+
 ```sh
-./build v0.2.6
+scripts/plugins ../plugins
+scripts/chatgpt ../plugins
 ```
 
-This takes the skills from that release of crabtalk/crabtalk, sets every listing's version to match, checks the result with `agy` and `grok` where they are installed, and packs `chatgpt.zip`. Each release there runs it here and opens a pull request.
+The first makes the update, and checks it with `claude`, `agy` and `grok` where they are installed. The second packs `chatgpt.zip`.
 
 Send OpenAI a new `chatgpt.zip` only when ChatGPT's listing changes, because each one needs another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
 

@@ -27,12 +27,21 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          path: plugins
+
+      - uses: actions/checkout@v4
+        with:
+          repository: crabtalk/crabtalk
+          ref: ${{ inputs.version }}
+          path: crab
 
       - run: git switch dev || git switch -c dev
+        working-directory: plugins
 
-      - run: ./build "$VERSION"
+      - run: crab/scripts/plugins plugins
 
       - name: commit to dev and open a pull request
+        working-directory: plugins
         run: |
           git add -A
           if git diff --cached --quiet; then
