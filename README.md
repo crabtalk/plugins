@@ -13,8 +13,8 @@ With this plugin, your AI can:
 
 - **Claude Code:** `claude plugin install crabtalk --marketplace crabtalk/plugins`
 - **Codex:** `codex plugin marketplace add crabtalk/plugins`, then `codex plugin add crabtalk@crabtalk`
-- **Antigravity:** `agy plugin install https://github.com/crabtalk/plugins`
-- **Grok Build:** `grok plugin install crabtalk/plugins`
+- **Antigravity:** `agy plugin install https://github.com/crabtalk/plugins/tree/agy`
+- **Grok Build:** `grok plugin install crabtalk/plugins@grok`
 - **ChatGPT, or any other AI:** add `https://mcp.crabtalk.ai` as a custom MCP server.
 
 The first time it connects, a CrabTalk page opens. Sign in and approve the connection. It starts with permission to read your apps, deploys, calls, usage and keys. Permission to change them is off until you turn it on.
@@ -35,24 +35,23 @@ It works with a free CrabTalk account. Some apps other people share charge for e
 
 ## In this repository
 
+`main` is the source. What people install is a branch for each client, which holds the client's own folder, everything in `shared/` and the license. GitHub builds the branches from `main` on each push, so change nothing on them.
+
 | Path | For |
 | --- | --- |
-| `.cursor-plugin/` | The listing for Grok, Grok Bot and Cursor |
-| `.antigravity-plugin/` | The listing for Antigravity |
-| `assets/`, `mcp_config.json` | The logo, and the server address for those two |
-| `skills/` | Built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills). Change a skill there |
-| `.claude-plugin/` | The catalog that lets Claude Code and Codex install from this repository. It points to the `claude` branch |
-| `claude/` | Claude's listing, server and README. The `claude` branch holds what people install: this folder with the skills, logo and license. GitHub builds it from `main` on each push, so change nothing there |
-| `chatgpt/` | ChatGPT's listing and server. It connects to `https://mcp.crabtalk.ai/manage`, which uses and manages the person's own and their teams' apps, and nobody else's |
+| `shared/` | What every branch holds: the skills, the logo and the README. The skills are built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills), so change a skill there |
+| `claude/`, `codex/`, `agy/`, `grok/` | The listing and server address for Claude, Codex, Antigravity, and Grok and Cursor |
+| `.claude-plugin/`, `.agents/` | The catalogs that point Claude Code and Codex to their branches |
+| `chatgpt/` | The listing and server in the ZIP for ChatGPT's directory. It connects to `https://mcp.crabtalk.ai/manage`, which uses and manages the person's own and their teams' apps, and nobody else's |
 
-Each release of crabtalk/crabtalk updates `skills/` and every listing's version here, and opens a pull request. To do it by hand, check out the release there and run these from its folder, with this repository beside it:
+Each release of crabtalk/crabtalk updates `shared/skills/` and every listing's version here, and opens a pull request. To do it by hand, check out the release there and run these from its folder, with this repository beside it:
 
 ```sh
 scripts/plugins ../plugins
 scripts/chatgpt ../plugins
 ```
 
-The first makes the update, and checks it with `agy` and `grok` where they are installed. The second packs `chatgpt.zip`.
+The first makes the update, and checks it with `claude`, `agy` and `grok` where they are installed. The second packs `chatgpt.zip`.
 
 Send OpenAI a new `chatgpt.zip` only when ChatGPT's listing changes, because each one needs another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
 

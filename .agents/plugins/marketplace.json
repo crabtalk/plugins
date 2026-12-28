@@ -1,0 +1,21 @@
+{
+  "name": "crabtalk",
+  "interface": {
+    "displayName": "CrabTalk"
+  },
+  "plugins": [
+    {
+      "name": "crabtalk",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/crabtalk/plugins.git",
+        "ref": "codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

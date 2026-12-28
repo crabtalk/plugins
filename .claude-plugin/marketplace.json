@@ -1,7 +1,7 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "crabtalk",
-  "description": "CrabTalk's plugin for Claude Code and Codex.",
+  "description": "CrabTalk's plugin for Claude Code.",
   "owner": {
     "name": "CrabTalk",
     "url": "https://crabtalk.ai"
