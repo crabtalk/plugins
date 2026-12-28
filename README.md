@@ -9,6 +9,12 @@ With this plugin, Claude can:
 - **Show how they're doing:** calls each day, who can use each app, and what's left of your plan.
 - **Start from someone else's:** copy a public app and make it yours.
 
+## Install
+
+```sh
+claude plugin install crabtalk --marketplace crabtalk/plugins
+```
+
 ## Try it
 
 - Show me my MCP Apps on CrabTalk.
@@ -21,7 +27,12 @@ The plugin holds one MCP server, `https://mcp.crabtalk.ai`, and six skills. It h
 
 - **What it sends:** what Claude passes to a CrabTalk tool goes to that server, and on to the app the tool uses.
 - **Sign-in:** the first time it connects, a CrabTalk page opens, where you sign in with OAuth and approve the connection. It starts with permission to read your apps, deploys, calls, usage and keys. Permission to change them is off until you turn it on. Remove the connection at any time at [crabtalk.ai/settings/access](https://crabtalk.ai/settings/access).
-- **Making apps:** one skill is for using apps, and five are for making them with the [`crab`](https://github.com/crabtalk/crabtalk) command, which you install yourself. Building an app with it downloads the Rust tools it needs.
+- **Making apps:** one skill is for using apps, and five are for making them with the [`crab`](https://github.com/crabtalk/crabtalk) command. When you ask for an app and `crab` isn't there, Claude follows the steps at [crabtalk.ai/llms.txt](https://crabtalk.ai/llms.txt), which install it from crabtalk.ai. The plugin has no code of its own, but Claude runs `crab` on your computer to build and test an app, which runs that app's code there. While it does, your computer also connects to:
+  - `crabtalk.ai` and GitHub, for `crab` and the guides Claude reads.
+  - `api.crabtalk.ai`, which gets your app's code and settings when you put it online, and answers questions about your apps.
+  - `crabtalk.crabtalk.app`, which gets feedback you ask Claude to send us.
+  - Rust's and npm's download servers, for the tools and libraries an app is built with.
+  - Any outside service your app is made to use, when Claude tests it.
 
 It works with a free CrabTalk account. Some apps other people share charge for each call, paid from a CrabTalk balance and limited by the budget you approve.
 
