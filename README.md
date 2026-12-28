@@ -11,9 +11,11 @@ With this plugin, your AI can:
 
 ## Install
 
-- **Antigravity:** `agy plugin install https://github.com/crabtalk/plugins`
-- **Grok Build:** `grok plugin install crabtalk/plugins`
-- **Any other AI:** add `https://mcp.crabtalk.ai` as a custom MCP server.
+- **Claude Code:** `claude plugin install crabtalk --marketplace crabtalk/plugins`
+- **Codex:** `codex plugin marketplace add crabtalk/plugins`, then `codex plugin add crabtalk@crabtalk`
+- **Antigravity:** `agy plugin install https://github.com/crabtalk/plugins/tree/agy`
+- **Grok Build:** `grok plugin install crabtalk/plugins@grok`
+- **ChatGPT, or any other AI:** add `https://mcp.crabtalk.ai` as a custom MCP server.
 
 The first time it connects, a CrabTalk page opens. Sign in and approve the connection. It starts with permission to read your apps, deploys, calls, usage and keys. Permission to change them is off until you turn it on.
 
@@ -31,23 +33,36 @@ It works with a free CrabTalk account. Some apps other people share charge for e
 
 [Docs](https://crabtalk.ai/docs) · [Privacy](https://crabtalk.ai/privacy) · [Terms](https://crabtalk.ai/terms) · [Support](https://github.com/crabtalk/crabtalk/issues)
 
-## In this repository
+## The branches
 
-| Path | For |
+Each AI installs from a branch of its own, which holds only the files that AI needs.
+
+| Branch | For |
 | --- | --- |
-| `.cursor-plugin/` | The listing for Grok, Grok Bot and Cursor |
-| `.antigravity-plugin/` | The listing for Antigravity |
-| `assets/`, `mcp_config.json` | The logo and server address those two share |
-| `skills/` | Built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills). Change a skill there |
-| `chatgpt/` | ChatGPT's listing and server. It connects to `https://mcp.crabtalk.ai/manage`, which shows and manages apps and can't run them |
+| [`claude`](https://github.com/crabtalk/plugins/tree/claude) | Claude Code, and Claude's plugin directory |
+| [`codex`](https://github.com/crabtalk/plugins/tree/codex) | Codex |
+| [`agy`](https://github.com/crabtalk/plugins/tree/agy) | Antigravity |
+| [`grok`](https://github.com/crabtalk/plugins/tree/grok) | Grok Build and Cursor |
+| [`chatgpt`](https://github.com/crabtalk/plugins/tree/chatgpt) | The ZIP for ChatGPT's directory. It connects to `https://mcp.crabtalk.ai/manage`, which uses and manages the person's own and their teams' apps, and nobody else's. It has no skills |
+
+`main` holds this page, the update workflow, and two catalogs that point Claude Code (`.claude-plugin/`) and Codex (`.agents/`) to their branches.
+
+## How it's updated
+
+1. [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk) makes a release, which starts the [update workflow](.github/workflows/update.yml) here.
+2. The workflow puts that release's version on every branch, and its skills on every branch that has them.
+3. People get the new version when they update the plugin.
+
+To change a listing, a server address or a README, edit that AI's branch. To change a skill, edit it in [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills), because each release replaces the copies here.
+
+Pack ChatGPT's ZIP from its branch:
 
 ```sh
-./build v0.2.6
+git fetch origin chatgpt
+git archive --format=zip --output=chatgpt.zip origin/chatgpt
 ```
 
-This takes the skills from that release of crabtalk/crabtalk, sets the plugin's version to match, checks the result with `agy` and `grok` where they are installed, and packs `chatgpt.zip`. Each release there runs it here and opens a pull request.
-
-ChatGPT's version is its own. Raise it when its listing changes, which needs a new archive and another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
+Send OpenAI a new one only when ChatGPT's listing, server address or logo changes, because each one needs another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
 
 ## License
 

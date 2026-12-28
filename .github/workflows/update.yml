@@ -12,27 +12,35 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency: update
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        client: [claude, codex, agy, grok, chatgpt]
     env:
+      CLIENT: ${{ matrix.client }}
       VERSION: ${{ inputs.version }}
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 0
+          ref: ${{ matrix.client }}
+          path: plugin
 
-      - run: git switch dev || git switch -c dev
+      - uses: actions/checkout@v4
+        with:
+          repository: crabtalk/crabtalk
+          ref: ${{ inputs.version }}
+          path: crab
 
-      - run: ./build "$VERSION"
+      - run: crab/scripts/plugins plugin
 
-      - name: commit to dev and open a pull request
+      - name: push the branch
+        working-directory: plugin
         run: |
           git add -A
           if git diff --cached --quiet; then
@@ -41,10 +49,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: update the skills to crab $VERSION"
-          git push origin dev
-          if [ -z "$(gh pr list --head dev --base main --json number --jq '.[].number')" ]; then
-            gh pr create --head dev --base main \
-              --title "chore: update the skills from crabtalk/crabtalk" \
-              --body "- Skills and version from Crab $VERSION."
-          fi
+          git commit -m "chore: update to crab $VERSION"
+          git push origin "$CLIENT"
