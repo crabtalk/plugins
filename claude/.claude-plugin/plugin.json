@@ -19,7 +19,6 @@
   "supportUrl": "https://github.com/crabtalk/crabtalk/issues",
   "privacyPolicyUrl": "https://crabtalk.ai/privacy",
   "termsOfServiceUrl": "https://crabtalk.ai/terms",
-  "icon": "./assets/logo.png",
   "mcpServers": {
     "crabtalk": {
       "type": "http",

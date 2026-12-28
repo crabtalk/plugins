@@ -1,0 +1,21 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "crabtalk",
+  "description": "CrabTalk's plugin for Claude Code and Codex.",
+  "owner": {
+    "name": "CrabTalk",
+    "url": "https://crabtalk.ai"
+  },
+  "plugins": [
+    {
+      "name": "crabtalk",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/crabtalk/plugins.git",
+        "ref": "claude"
+      },
+      "description": "Make MCP Apps your agents share, like a trip planner or a habit tracker.",
+      "homepage": "https://crabtalk.ai"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+name: Claude
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: claude
+
+jobs:
+  claude:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+
+      - uses: actions/checkout@v4
+        with:
+          ref: claude
+          path: claude
+
+      - name: build the claude branch
+        working-directory: claude
+        run: |
+          git rm -rq .
+          cp -R ../main/claude/. .
+          cp -R ../main/skills skills
+          rm -rf skills/*/agents
+          cp ../main/LICENSE LICENSE
+          cp ../main/assets/logo.png .claude-plugin/icon.png
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed for Claude"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update the plugin from main"
+          git push origin claude
