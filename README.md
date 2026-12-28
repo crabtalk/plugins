@@ -39,15 +39,15 @@ It works with a free CrabTalk account. Some apps other people share charge for e
 | `.antigravity-plugin/` | The listing for Antigravity |
 | `assets/`, `mcp_config.json` | The logo and server address those two share |
 | `skills/` | Built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills). Change a skill there |
-| `chatgpt/` | ChatGPT's listing and server. It connects to `https://mcp.crabtalk.ai/manage`, which shows and manages apps and can't run them |
+| `chatgpt/` | ChatGPT's listing and server. It connects to `https://mcp.crabtalk.ai/manage`, which uses and manages the person's own and their teams' apps, and nobody else's |
 
 ```sh
 ./build v0.2.6
 ```
 
-This takes the skills from that release of crabtalk/crabtalk, sets the plugin's version to match, checks the result with `agy` and `grok` where they are installed, and packs `chatgpt.zip`. Each release there runs it here and opens a pull request.
+This takes the skills from that release of crabtalk/crabtalk, sets every listing's version to match, checks the result with `agy` and `grok` where they are installed, and packs `chatgpt.zip`. Each release there runs it here and opens a pull request.
 
-ChatGPT's version is its own. Raise it when its listing changes, which needs a new archive and another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
+Send OpenAI a new `chatgpt.zip` only when ChatGPT's listing changes, because each one needs another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
 
 ## License
 

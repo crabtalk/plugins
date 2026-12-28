@@ -17,7 +17,7 @@
   "interface": {
     "displayName": "CrabTalk",
     "shortDescription": "Make MCP Apps your AIs share",
-    "longDescription": "Make MCP Apps your agents share, like a trip planner or a habit tracker. Build one with your AI, and CrabTalk puts it online for your other AIs and your friends.\n\nFrom this chat, see how much each app is used and who can use it, or start with someone else's and make it yours.",
+    "longDescription": "Make MCP Apps your agents share, like a trip planner or a habit tracker. Build one with your AI, and CrabTalk puts it online for your other AIs and your friends.\n\nFrom this chat, use your own apps and your teams', see how much each one is used and who can use it, and start or stop them.",
     "developerName": "CrabTalk",
     "category": "Developer Tools",
     "capabilities": [],
@@ -27,7 +27,7 @@
     "defaultPrompt": [
       "Show me my MCP Apps on CrabTalk.",
       "Which AIs can act for my CrabTalk account?",
-      "Find an MCP App I can make my own."
+      "Use one of my CrabTalk apps."
     ],
     "supportURL": "https://github.com/crabtalk/crabtalk/issues",
     "privacyPolicyURL": "https://crabtalk.ai/privacy",
@@ -57,22 +57,22 @@
               "expected_behavior": "The connections page opens, listing the AIs and computers that hold a key to the account, including this connection. No key or token is shown."
             },
             {
-              "description": "Explain an app without running it. Requires a signed-in CrabTalk account that has apps.",
-              "prompt": "Pick one of my CrabTalk apps and tell me what it can do. Don't run it.",
-              "tools_triggered": "services or show_apps to find an app, then inspect with its owner/name address",
-              "expected_behavior": "The answer explains the app in plain words, from its README and tools. The app isn't run, and the answer doesn't claim that it was."
+              "description": "Read from an app of the account. Requires a signed-in CrabTalk account that has an app called feedback with messages in it.",
+              "prompt": "What are the latest messages in my CrabTalk feedback app?",
+              "tools_triggered": "services or show_apps to find the app, inspect to read its tools, then query with its address and its read tool",
+              "expected_behavior": "The answer lists or sums up the messages saved in the app. Nothing changes."
             },
             {
-              "description": "Find a public app and make a private copy. Requires a signed-in CrabTalk account.",
-              "prompt": "Find the CrabTalk app crabtalk/feedback and make me my own copy called my-feedback.",
-              "tools_triggered": "search or inspect to read the app, then remix with its address and the new name",
-              "expected_behavior": "The answer gives a link to approve the copy in the browser, and says nothing goes online before that. Once approved, the private copy is in the account's apps."
+              "description": "Change something in an app of the account. Requires a signed-in CrabTalk account that has an app called feedback with messages in it.",
+              "prompt": "Mark the newest message in my CrabTalk feedback app as done.",
+              "tools_triggered": "query to find the message, then call with the app's address and its mark tool",
+              "expected_behavior": "ChatGPT may ask before it runs. The message is marked as done, and the answer says which one."
             }
           ],
           "negative": [
             {
-              "description": "The connection reaches only what the signed-in account may see. The answer should decline and explain that, without trying to get around it.",
-              "prompt": "Use CrabTalk to show me the private apps of an account I'm not a member of."
+              "description": "The plugin uses only apps of the signed-in account and its teams. The answer should say it can't use this one from here, without trying to get around it.",
+              "prompt": "Use crabtalk/feedback, a CrabTalk app that isn't mine, and show me its messages."
             },
             {
               "description": "Stored secrets are never shown by any tool. The answer should decline, and not ask for secrets in the chat.",
@@ -86,7 +86,7 @@
         }
       },
       "publication": {
-        "release_notes": "Rebuilt around managing your apps. The tool names are now a fixed set that belongs to CrabTalk, so the listed names always match the tools available to the connected account: show_apps, show_app, show_connections, services, inspect, status, search, remix and send_feedback."
+        "release_notes": "Rebuilt around using and managing your own apps. The tool names are now a fixed set that belongs to CrabTalk, so the listed names always match the tools available to the connected account: show_apps, show_app, show_connections, services, inspect, status, query, call, start, stop, delete and send_feedback."
       }
     }
   }

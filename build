@@ -27,7 +27,7 @@ done
 rm -rf skills
 cp -R "$work/crab/skills" skills
 
-for manifest in .cursor-plugin/plugin.json .antigravity-plugin/plugin.json; do
+for manifest in .cursor-plugin/plugin.json .antigravity-plugin/plugin.json chatgpt/.codex-plugin/plugin.json; do
   jq --arg version "$version" '.version = $version' "$manifest" > "$work/manifest"
   cat "$work/manifest" > "$manifest"
 done
