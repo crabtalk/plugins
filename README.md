@@ -36,8 +36,9 @@ It works with a free CrabTalk account. Some apps other people share charge for e
 | Path | For |
 | --- | --- |
 | `.cursor-plugin/` | The listing for Grok, Grok Bot and Cursor |
+| `.claude-plugin/` | The listing and server address for Claude |
 | `.antigravity-plugin/` | The listing for Antigravity |
-| `assets/`, `mcp_config.json` | The logo and server address those two share |
+| `assets/`, `mcp_config.json` | The logo, and the server address for the other two |
 | `skills/` | Built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills). Change a skill there |
 | `chatgpt/` | ChatGPT's listing and server. It connects to `https://mcp.crabtalk.ai/manage`, which uses and manages the person's own and their teams' apps, and nobody else's |
 
