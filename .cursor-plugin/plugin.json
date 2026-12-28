@@ -1,0 +1,18 @@
+{
+  "name": "crabtalk",
+  "version": "0.2.6",
+  "description": "Make MCP Apps your agents share, like a trip planner or a habit tracker. Your AI writes the app, and CrabTalk hosts it with its own storage and sign-in. Use it from Grok, Claude, ChatGPT and your other AIs, share it with friends, see how much it's used, or start from someone else's app. Works with a free account.",
+  "author": {
+    "name": "CrabTalk"
+  },
+  "homepage": "https://crabtalk.ai",
+  "repository": "https://github.com/crabtalk/plugins",
+  "license": "MIT",
+  "keywords": [
+    "crabtalk",
+    "crabtalk mcp",
+    "crabtalk apps"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": "./mcp_config.json"
+}
