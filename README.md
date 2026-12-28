@@ -33,27 +33,36 @@ It works with a free CrabTalk account. Some apps other people share charge for e
 
 [Docs](https://crabtalk.ai/docs) · [Privacy](https://crabtalk.ai/privacy) · [Terms](https://crabtalk.ai/terms) · [Support](https://github.com/crabtalk/crabtalk/issues)
 
-## In this repository
+## The branches
 
-`main` is the source. What people install is a branch for each client, which holds the client's own folder, everything in `shared/` and the license. GitHub builds the branches from `main` on each push, so change nothing on them.
+Each AI installs from a branch of its own, which holds only the files that AI needs.
 
-| Path | For |
+| Branch | For |
 | --- | --- |
-| `shared/` | What every branch holds: the skills, the logo and the README. The skills are built from [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills), so change a skill there |
-| `claude/`, `codex/`, `agy/`, `grok/` | The listing and server address for Claude, Codex, Antigravity, and Grok and Cursor |
-| `.claude-plugin/`, `.agents/` | The catalogs that point Claude Code and Codex to their branches |
-| `chatgpt/` | The listing and server in the ZIP for ChatGPT's directory. It connects to `https://mcp.crabtalk.ai/manage`, which uses and manages the person's own and their teams' apps, and nobody else's |
+| [`claude`](https://github.com/crabtalk/plugins/tree/claude) | Claude Code, and Claude's plugin directory |
+| [`codex`](https://github.com/crabtalk/plugins/tree/codex) | Codex |
+| [`agy`](https://github.com/crabtalk/plugins/tree/agy) | Antigravity |
+| [`grok`](https://github.com/crabtalk/plugins/tree/grok) | Grok Build and Cursor |
+| [`chatgpt`](https://github.com/crabtalk/plugins/tree/chatgpt) | The ZIP for ChatGPT's directory. It connects to `https://mcp.crabtalk.ai/manage`, which uses and manages the person's own and their teams' apps, and nobody else's. It has no skills |
 
-Each release of crabtalk/crabtalk updates `shared/skills/` and every listing's version here, and opens a pull request. To do it by hand, check out the release there and run these from its folder, with this repository beside it:
+`main` holds this page, the update workflow, and two catalogs that point Claude Code (`.claude-plugin/`) and Codex (`.agents/`) to their branches.
+
+## How it's updated
+
+1. [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk) makes a release, which starts the [update workflow](.github/workflows/update.yml) here.
+2. The workflow puts that release's version on every branch, and its skills on every branch that has them.
+3. People get the new version when they update the plugin.
+
+To change a listing, a server address or a README, edit that AI's branch. To change a skill, edit it in [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk/tree/main/skills), because each release replaces the copies here.
+
+Pack ChatGPT's ZIP from its branch:
 
 ```sh
-scripts/plugins ../plugins
-scripts/chatgpt ../plugins
+git fetch origin chatgpt
+git archive --format=zip --output=chatgpt.zip origin/chatgpt
 ```
 
-The first makes the update, and checks it with `claude`, `agy` and `grok` where they are installed. The second packs `chatgpt.zip`.
-
-Send OpenAI a new `chatgpt.zip` only when ChatGPT's listing changes, because each one needs another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
+Send OpenAI a new one only when ChatGPT's listing, server address or logo changes, because each one needs another review. The tools the listing names have to match the server's, so don't rename or remove one while a version is in review. The reviewer's sign-in goes in the portal's form, never in the archive.
 
 ## License
 
