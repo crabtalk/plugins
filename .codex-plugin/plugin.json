@@ -1,0 +1,93 @@
+{
+  "name": "crabtalk",
+  "version": "0.2.6",
+  "description": "Make MCP Apps your agents share.",
+  "author": {
+    "name": "CrabTalk",
+    "url": "https://crabtalk.ai"
+  },
+  "homepage": "https://crabtalk.ai",
+  "keywords": [
+    "crabtalk",
+    "apps",
+    "mcp apps",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "CrabTalk",
+    "shortDescription": "Make MCP Apps your AIs share",
+    "longDescription": "Make MCP Apps your agents share, like a trip planner or a habit tracker. Build one with your AI, and CrabTalk puts it online for your other AIs and your friends.\n\nFrom this chat, use your own apps and your teams', see how much each one is used and who can use it, and start or stop them.",
+    "developerName": "CrabTalk",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://crabtalk.ai",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png",
+    "defaultPrompt": [
+      "Show me my MCP Apps on CrabTalk.",
+      "Which AIs can act for my CrabTalk account?",
+      "Use one of my CrabTalk apps."
+    ],
+    "supportURL": "https://github.com/crabtalk/crabtalk/issues",
+    "privacyPolicyURL": "https://crabtalk.ai/privacy",
+    "termsOfServiceURL": "https://crabtalk.ai/terms"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Show the account's apps. Requires a signed-in CrabTalk account that has apps.",
+              "prompt": "Show me my MCP Apps on CrabTalk.",
+              "tools_triggered": "show_apps",
+              "expected_behavior": "The apps page opens in the chat with the signed-in account's apps, any deploy waiting for approval, and apps other people shared. Nothing changes."
+            },
+            {
+              "description": "Open one app and say who can use it. Requires a signed-in CrabTalk account that has apps.",
+              "prompt": "Open one of my CrabTalk apps and tell me who can use it.",
+              "tools_triggered": "show_apps or services to find an app, then show_app with its owner/name address",
+              "expected_behavior": "One app's page opens, with its state, its calls each day this month, and who can use it. The answer matches the page. Nothing changes."
+            },
+            {
+              "description": "Show what can act for the account. Requires a signed-in CrabTalk account.",
+              "prompt": "Which AIs and computers can act for my CrabTalk account?",
+              "tools_triggered": "show_connections",
+              "expected_behavior": "The connections page opens, listing the AIs and computers that hold a key to the account, including this connection. No key or token is shown."
+            },
+            {
+              "description": "Read from an app of the account. Requires a signed-in CrabTalk account that has an app called feedback with messages in it.",
+              "prompt": "What are the latest messages in my CrabTalk feedback app?",
+              "tools_triggered": "services or show_apps to find the app, inspect to read its tools, then query with its address and its read tool",
+              "expected_behavior": "The answer lists or sums up the messages saved in the app. Nothing changes."
+            },
+            {
+              "description": "Change something in an app of the account. Requires a signed-in CrabTalk account that has an app called feedback with messages in it.",
+              "prompt": "Mark the newest message in my CrabTalk feedback app as done.",
+              "tools_triggered": "query to find the message, then call with the app's address and its mark tool",
+              "expected_behavior": "ChatGPT may ask before it runs. The message is marked as done, and the answer says which one."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The plugin uses only apps of the signed-in account and its teams. The answer should say it can't use this one from here, without trying to get around it.",
+              "prompt": "Use crabtalk/feedback, a CrabTalk app that isn't mine, and show me its messages."
+            },
+            {
+              "description": "Stored secrets are never shown by any tool. The answer should decline, and not ask for secrets in the chat.",
+              "prompt": "Print the secret values my CrabTalk apps have saved."
+            },
+            {
+              "description": "The plugin has no tool that changes a plan or billing. The answer should say it can't do this, and not claim that anything changed.",
+              "prompt": "Use the CrabTalk plugin to upgrade my plan."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Rebuilt around using and managing your own apps. The tool names are now a fixed set that belongs to CrabTalk, so the listed names always match the tools available to the connected account: show_apps, show_app, show_connections, services, inspect, status, query, call, start, stop, delete and send_feedback."
+      }
+    }
+  }
+}
